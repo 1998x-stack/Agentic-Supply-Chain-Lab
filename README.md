@@ -2,6 +2,15 @@
 
 A research platform for reproducible supply-chain simulation, multi-agent decision-making and agent reliability. Phase 1 establishes a deterministic world model and classical policy baselines before introducing LLM agents.
 
+## Adaptive inventory research (V0.3)
+
+V0.3 introduces causal moving-average and exponential-smoothing forecasts, dynamic inventory targets, residual-based safety stock and damped feedback. The paired benchmark separates development and holdout seeds, with 54 parameter combinations. See [design and findings](research/inventory-v03.md) and [full results](research/inventory-v03-results.md).
+
+```sh
+python -m unittest -v
+python inventory_experiments.py --output results/inventory
+```
+
 ## Interactive dashboard (V0.2)
 
 Open [docs/index.html](docs/index.html) locally after cloning or downloading the file. The self-contained HTML runs the same Beer Game mechanics in the browser, with playback, configurable delays/costs, four-policy comparisons, and CSV/JSON export. [Dashboard specification and parity test](research/dashboard-v02.md).
@@ -34,7 +43,7 @@ Four echelons, one product, discrete weekly periods, explicit order and transpor
 ## Roadmap
 
 1. World model and baseline experiment (this initial version).
-2. Adaptive forecasting policies, rolling-horizon optimization, richer demand and stress scenarios.
+2. Adaptive forecasting policies and sensitivity analysis (V0.3); rolling-horizon optimization and stress scenarios next.
 3. LLM agent adapters, controlled information sharing, tool access and coordination.
 4. System reliability, tail risk, trace replay and broader supply-chain networks.
 
