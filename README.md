@@ -2,6 +2,19 @@
 
 A research platform for reproducible supply-chain simulation, multi-agent decision-making and agent reliability. Phase 1 establishes a deterministic world model and classical policy baselines before introducing LLM agents.
 
+## Unified research benchmark (V1.0)
+
+[Research dashboard](docs/benchmark.html) · [Protocol](research/benchmark-v1.md) · [Results](research/benchmark-v1-results.md). Shared execution environment, frozen paired scenarios, controller interface, risk × service ablations and bootstrap intervals.
+
+```sh
+python -m pip install -r requirements-optimization.txt
+python -m unittest -v
+node tests/dashboard-parity.mjs
+python benchmark_v1.py --output results/v1
+```
+
+Open `docs/benchmark.html` locally for the completed benchmark results. The V0.2 interactive simulation remains available.
+
 ## Supply chain stress testing (V0.5)
 
 Dated shipment queues, random delays, factory outages, production/dispatch/storage constraints, empirical CVaR and service-filtered scenario policy search. [Design](research/stress-v05.md) · [Actual benchmark](research/stress-v05-results.md).
@@ -65,7 +78,8 @@ Four echelons, one product, discrete weekly periods, explicit order and transpor
 
 1. World model and baseline experiment (this initial version).
 2. Adaptive forecasting policies and sensitivity analysis (V0.3); rolling-horizon optimization (V0.4); stress scenarios and risk-aware policy search (V0.5).
-3. LLM agent adapters, controlled information sharing, tool access and coordination.
-4. System reliability, tail risk, trace replay and broader supply-chain networks.
+3. Unified reproducible benchmark (V1.0).
+4. LLM agent adapters, controlled information sharing, tool access and coordination.
+5. System reliability, tail risk, trace replay and broader supply-chain networks.
 
 Not a production ERP or a reproduction of any published numerical experiment.
