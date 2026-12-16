@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beer Game | Agentic Supply Chain Lab</title><style>:root{color-scheme:light;--bg:#f4f6f7;--panel:#fff;--ink:#172b35;--muted:#536975;--line:#dce4e8;--teal:#087d76;--navy:#173e57;--blue:#2869b0;--orange:#af621d;--red:#a44343;--purple:#7755a8;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}a{color:var(--blue)}header{background:#142e3c;color:#fff;padding:27px max(20px,calc((100vw - 1320px)/2));}header a{color:#b8dfe8}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.025em}h2{font-size:18px;letter-spacing:-.01em}h3{font-size:15px}header p{color:#c4d6dd;max-width:850px}small,.muted{color:var(--muted);font-size:12px}.kicker{letter-spacing:.12em;font-size:11px;font-weight:750;text-transform:uppercase;color:#93d6ca;margin-bottom:7px}main{max-width:1360px;margin:auto;padding:20px;display:grid;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}.sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px;font-weight:650}input,select,textarea,button{font:inherit;color:var(--ink);border:1px solid #bacbd3;border-radius:7px;background:white;padding:8px;min-width:0}input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #72b3d0;outline-offset:2px}button{cursor:pointer;font-weight:650}button.primary{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.45;cursor:default}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}details{margin-top:12px}summary{cursor:pointer;color:var(--navy);font-weight:600}details .controls{margin-top:10px}textarea{width:100%;resize:vertical}#customBox{margin-top:10px}#error{color:var(--red);margin-top:8px;font-weight:600}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{padding:15px;background:#fff;border:1px solid var(--line);border-radius:10px}.value{font-size:clamp(22px,3vw,32px);font-weight:730;font-variant-numeric:tabular-nums;color:var(--navy);line-height:1.25;margin:6px 0}.playbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}input[type=range]{flex:1;min-width:130px;accent-color:var(--teal);padding:0}#weekLabel{font-weight:700;min-width:105px;text-align:right;font-variant-numeric:tabular-nums}.nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.node{border:1px solid var(--line);border-top:4px solid var(--node);border-radius:9px;padding:12px;min-width:0}.node h3{color:var(--node);margin-bottom:8px}.node dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:8px 0;font-size:13px}.node dt{color:var(--muted)}.node dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}.flow{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:6px;background:#eaf2f6;font-weight:650;font-size:12px;color:var(--navy)}.flow.orders{background:#e9f5f1;color:var(--teal)}.plotrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}.plot{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:4px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:12px;background:#f7f9fa}th:first-child,td:first-child{text-align:left}tr.selected td{background:#eaf5f2}footer{padding:0 0 15px;color:var(--muted);font-size:12px}button[aria-pressed=true]{background:#e2f2ef;border-color:var(--teal)}.queue{font-size:11px;word-break:break-word;color:var(--muted)}@media(max-width:800px){.plotrow{grid-template-columns:1fr}.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){main{padding:10px}.panel{padding:12px}.nodes{grid-template-columns:1fr}.flow{font-size:11px}.kpi{padding:10px}header{padding:20px 12px}}</style></head><body><header><div class="kicker">Agentic Supply Chain Lab / V0.2</div><h1>Beer Game · 供应链决策实验台</h1><p>四级供应链的逐周状态、订单传播与策略对照。浏览器本地计算，无需服务器、API Key 或大模型。</p><p><a href="https://github.com/1998x-stack/Agentic-Supply-Chain-Lab">GitHub 仓库</a> · <a href="https://github.com/1998x-stack/Agentic-Supply-Chain-Lab/blob/main/research/world-model.md">数学模型</a></p></header>
+<main>
+<section class="panel" aria-labelledby="configTitle"><div class="sectionhead"><h2 id="configTitle">01 / 实验配置</h2><small>所有策略使用完全相同的需求路径与参数</small></div>
+<div class="controls">
+<label>需求场景<select id="scenario"><option value="step">需求翻倍（第 5 周）</option><option value="steady">稳定需求</option><option value="random">随机需求（Python 基线）</option><option value="custom">自定义需求序列</option></select></label>
+<label>主策略<select id="policy"><option value="reactive">Reactive · 忽略在途</option><option value="demand_match">Demand Match</option><option value="base_stock">Base Stock</option><option value="fixed">Fixed</option></select></label>
+<label>周期（周）<input id="weeks" type="number" value="25" min="1" max="25" step="1"></label>
+<label>随机种子（42–71）<input id="seed" type="number" min="42" max="71" value="42" step="1"></label>
+<label>订单延迟（周）<input id="od" type="number" min="1" max="12" value="1" step="1"></label>
+<label>运输延迟（周）<input id="sd" type="number" min="1" max="12" value="2" step="1"></label></div>
+<div id="customBox" hidden><label>自定义每周市场需求（1–100 个整数，0–1000；逗号或空格分隔）<textarea id="custom" rows="2">4,4,4,4,8,8,8,8,8,8</textarea></label></div>
+<details><summary>高级参数 · 库存与成本</summary><div class="controls"><label>每节点初始库存<input id="initial" type="number" min="0" max="1000" value="12" step="1"></label><label>初始管线 / 固定订货基数<input id="initialDemand" type="number" min="0" max="1000" value="4" step="1"></label><label>单位周库存成本<input id="holding" type="number" min="0" max="1000" value="0.5" step="any"></label><label>单位周欠交成本<input id="penalty" type="number" min="0" max="1000" value="1" step="any"></label></div><p class="muted">预设市场需求仍为 4 或 4→8；初始管线基数只修改初始状态和固定订货策略。</p></details>
+<div class="actions"><button class="primary" id="run">运行实验</button><button id="reset">恢复默认</button><button id="export">导出全部策略 CSV</button><button id="exportConfig">导出配置 JSON</button><span class="muted" id="status" role="status"></span></div><p id="error" role="alert" hidden></p></section>
+<div class="kpis" aria-label="主策略截至当前周指标"><div class="kpi"><small>累计成本</small><div class="value" id="cost">—</div><small>持有 + 欠交成本</small></div><div class="kpi"><small>零售即时交付率</small><div class="value" id="fill">—</div><small>不含旧欠交订单履约</small></div><div class="kpi"><small>工厂牛鞭系数</small><div class="value" id="bull">—</div><small>订单方差 / 市场需求方差</small></div><div class="kpi"><small>当前网络欠交</small><div class="value" id="backlog">—</div><small>各节点求和</small></div></div>
+<section class="panel"><div class="sectionhead"><h2>02 / 供应链网络 · 周末快照</h2><span class="muted" id="activePolicy"></span></div>
+<div class="playbar"><button id="prev" aria-label="上一周">←</button><button id="play" aria-pressed="false">播放</button><button id="next" aria-label="下一周">→</button><input id="week" aria-label="当前周" type="range" min="1" max="25" value="1"><span id="weekLabel"></span></div>
+<div class="flow orders" style="margin-top:12px"><span>← 上游订货信息流</span><span id="orderDelay"></span><span>市场需求</span></div><div class="nodes" id="nodes"></div><div class="flow"><span>外部生产</span><span id="shipDelay"></span><span>商品运输流 →</span></div><p class="muted" style="margin-top:10px">节点排列为工厂 → 分销商 → 批发商 → 零售商。订货与发货是本周发生量；队列为本周决策结束后的未来到达量，按从近到远排列。未到货订单还包含供应商欠交。</p></section>
+<div class="plotrow"><section class="panel"><div class="sectionhead"><h2>03 / 订单传播</h2><small>每周订货量 + 市场需求</small></div><div id="ordersPlot"></div><div id="ordersLegend" class="legend"></div></section>
+<section class="panel"><div class="sectionhead"><h2>04 / 节点状态</h2><label>指标<select id="metric"><option value="stock">在手库存</option><option value="backlog">欠交订单</option><option value="outstanding">未到货订单</option><option value="shipped">发货量</option><option value="received">到货量</option><option value="net">净库存（库存 − 欠交）</option></select></label></div><div id="statePlot"></div><div id="stateLegend" class="legend"></div></section></div>
+<section class="panel"><div class="sectionhead"><h2>05 / 四种策略对照</h2><small>同一需求路径，完整周期指标</small></div><div id="costPlot"></div><div id="costLegend" class="legend"></div><div class="scroll"><table><thead><tr><th>策略</th><th>总成本</th><th>即时交付率</th><th>牛鞭系数</th><th>期末欠交</th></tr></thead><tbody id="comparison"></tbody></table></div><p class="muted" style="margin-top:10px">固定目标 Base Stock 与 Demand Match 在默认均衡初始化下可产生相同轨迹。低牛鞭系数不代表低成本或高服务率；需求方差为 0 时显示 N/A。所有数据均为合成仿真，不是实际企业 KPI。</p></section>
+<section class="panel"><div class="sectionhead"><h2>06 / 本周原始记录</h2><small>便于核验状态与成本</small></div><div class="scroll"><table><thead><tr><th>节点</th><th>需求</th><th>到货</th><th>发货</th><th>即时满足</th><th>订货</th><th>库存</th><th>欠交</th><th>未到货</th><th>成本</th></tr></thead><tbody id="traceTable"></tbody></table></div></section>
+<footer>模型边界：单 SKU、线性四级网络、无限外部工厂补货、固定延迟、无采购/运输成本及期末惩罚。随机种子 42–71 对应 V0.1 Python 的固定 25 周需求路径；较短周期使用其前缀。自定义路径支持最多 100 周。<br>参考：<a href="https://mitsloan.mit.edu/teaching-resources-library/mit-sloan-beer-game-online">MIT Beer Game</a> · <a href="https://doi.org/10.1287/mnsc.43.4.546">Lee et al. (1997)</a></footer>
+</main>
+<script id="simulation-engine">
+const engine = (function makeEngine(paths) {
+  const roles=['retailer','wholesaler','distributor','factory'];
+  const policies=['fixed','demand_match','base_stock','reactive'];
+  const defaults={order_delay:1,ship_delay:2,initial_stock:12,initial_demand:4,holding_cost:0.5,backlog_cost:1};
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  const variance=a=>{const m=sum(a)/a.length;return sum(a.map(x=>(x-m)**2))/a.length};
+  // Python round() uses nearest-even for exact halves, unlike Math.round().
+  const roundEven=x=>{const f=Math.floor(x);return x-f===0.5?(f%2===0?f:f+1):Math.round(x)};
+  function demandPath(scenario,weeks,seed=42) {
+    if(!Number.isInteger(weeks)||weeks<1||weeks>25)throw Error('Preset horizon must be 1–25 weeks');
+    if(scenario==='steady')return Array(weeks).fill(4);
+    if(scenario==='step')return Array.from({length:weeks},(_,i)=>i<4?4:8);
+    if(scenario==='random'&&Number.isInteger(seed)&&seed>=42&&seed<=71)return Array.from(paths[seed-42].slice(0,weeks),x=>Number(x)+2);
+    throw Error('Unknown scenario or seed');
+  }
+  function simulate(demands,policy,config={}) {
+    const c={...defaults,...config};
+    if(!Array.isArray(demands)||!demands.length||demands.length>100||demands.some(x=>!Number.isSafeInteger(x)||x<0||x>1000))throw Error('Demand must contain 1–100 integers from 0 to 1000');
+    const ps=Array.isArray(policy)?policy:Array(4).fill(policy);
+    if(ps.length!==4||ps.some(x=>!policies.includes(x)))throw Error('Unknown policy');
+    for(const k of ['order_delay','ship_delay'])if(!Number.isInteger(c[k])||c[k]<1||c[k]>12)throw Error('Delay must be 1–12');
+    for(const k of ['initial_stock','initial_demand'])if(!Number.isSafeInteger(c[k])||c[k]<0||c[k]>1000)throw Error('Invalid initial quantity');
+    for(const k of ['holding_cost','backlog_cost'])if(!Number.isFinite(c[k])||c[k]<0||c[k]>1000)throw Error('Invalid cost');
+    let stock=Array(4).fill(c.initial_stock),backlog=Array(4).fill(0),goods=roles.map(()=>Array(c.ship_delay).fill(c.initial_demand)),orders=roles.slice(0,3).map(()=>Array(c.order_delay).fill(c.initial_demand));
+    let outstanding=goods.map((g,i)=>sum(g)+(i<3?sum(orders[i]):0));
+    const target=outstanding.map(x=>x+c.initial_stock);
+    const trace=[],snapshots=[];
+    for(let t=0;t<demands.length;t++){
+      const arrivals=goods.map(g=>g.shift()),incoming=[demands[t],...orders.map(q=>q.shift())];
+      goods.forEach(g=>g.push(0));orders.forEach(q=>q.push(0));
+      const shipped=[],fill=[];
+      for(let i=0;i<4;i++){
+        const a=stock[i]+arrivals[i],owed=backlog[i]+incoming[i],s=Math.min(a,owed);
+        shipped.push(s);fill.push(Math.max(0,s-backlog[i]));
+        stock[i]=a-s;backlog[i]=owed-s;outstanding[i]-=arrivals[i];
+        if(i>0)goods[i-1][c.ship_delay-1]+=s;
+      }
+      const decisions=ps.map((p,i)=>{
+        if(p==='fixed')return c.initial_demand;
+        if(p==='demand_match')return incoming[i];
+        if(p==='base_stock')return Math.max(0,target[i]-(stock[i]-backlog[i]+outstanding[i]));
+        return Math.max(0,roundEven(incoming[i]+0.5*(c.initial_stock-stock[i]+backlog[i])));
+      });
+      for(let i=0;i<4;i++){
+        outstanding[i]+=decisions[i];
+        if(i<3)orders[i][c.order_delay-1]+=decisions[i];else goods[i][c.ship_delay-1]+=decisions[i];
+      }
+      for(let i=0;i<4;i++){
+        const expected=sum(goods[i])+(i<3?sum(orders[i])+backlog[i+1]:0);
+        if(outstanding[i]!==expected||Math.min(stock[i],backlog[i],outstanding[i])<0||stock[i]*backlog[i]>0||![stock[i],backlog[i],outstanding[i],decisions[i]].every(Number.isSafeInteger))throw Error('Conservation or integer invariant failed');
+        trace.push({week:t+1,role:roles[i],demand:incoming[i],received:arrivals[i],shipped:shipped[i],immediate_fill:fill[i],stock:stock[i],backlog:backlog[i],outstanding:outstanding[i],order:decisions[i],cost:c.holding_cost*stock[i]+c.backlog_cost*backlog[i]});
+      }
+      snapshots.push({goods:goods.map(g=>g.slice()),orders:orders.map(q=>q.slice())});
+    }
+    return {trace,snapshots};
+  }
+  function metrics(trace){
+    const retail=trace.filter(r=>r.role===roles[0]),factory=trace.filter(r=>r.role===roles[3]),d=retail.map(r=>r.demand),v=variance(d),total=sum(d);
+    return {cost:sum(trace.map(r=>r.cost)),fill_rate:total?sum(retail.map(r=>r.immediate_fill))/total:null,bullwhip:v?variance(factory.map(r=>r.order))/v:null,terminal_backlog:sum(trace.slice(-4).map(r=>r.backlog))};
+  }
+  return {roles,policies,defaults,demandPath,simulate,metrics,roundEven};
+})(["1043321816001338083863740","0427517708658662011621287","6881263403101284665515421","4674145017014140124236162","1603828001500284851675277","5168754866060104780563388","8528848362217338882730161","1561588004270883456032166","7453751853812515533156115","3882338468788556460108407","4087560226257008670312273","3787857002524020537332258","2784776375633078718584648","1324124157866865680403807","8078486315154303082602632","0503857466028566178422268","3330376544764107371786501","3170240076784252811505410","4424377501226030622428801","7283545075516752508125062","2137452822042107780523158","7744716113414032534002386","7168034321673016012104383","6448377878563187437041282","1463744817278215267808162","1167646743024027211743606","7813674578528108715012330","0121558676785887266164232","1477251236636185467110754","5804234138038085725205063"]);
+</script>
+<script>
+(function dashboard(engine) {
+  const $=id=>document.getElementById(id),name={retailer:'零售商',wholesaler:'批发商',distributor:'分销商',factory:'工厂'},label={fixed:'Fixed',demand_match:'Demand Match',base_stock:'Base Stock',reactive:'Reactive'};
+  const colors=['#2869b0','#087d76','#af621d','#7755a8'],keys=['fixed','demand_match','base_stock','reactive'];
+  const fmt=(v,n=2)=>v===null?'N/A':Number(v.toFixed(n)).toLocaleString('zh-CN',{maximumFractionDigits:n}),percent=v=>v===null?'N/A':(v*100).toFixed(2)+'%';
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  let experiment=null,timer=null,dirty=false;
+  function integer(id,min,max){const el=$(id),v=Number(el.value);if(!el.value.trim()||!Number.isInteger(v)||v<min||v>max)throw Error(id+' 参数超出范围');return v;}
+  function numeric(id){const el=$(id),v=Number(el.value);if(!el.value.trim()||!Number.isFinite(v)||v<0||v>1000)throw Error(id+' 成本必须在 0–1000 之间');return v;}
+  function scenarioChange(){const s=$('scenario').value;$('customBox').hidden=s!=='custom';$('weeks').disabled=s==='custom';$('seed').disabled=s!=='random';}
+  function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='播放';$('play').setAttribute('aria-pressed','false');}
+  function run(){
+    stop();
+    try{
+      const s=$('scenario').value,seed=s==='random'?integer('seed',42,71):42;
+      const demand=s==='custom'?$('custom').value.trim().split(/[,，\s]+/).map(x=>x===''?NaN:Number(x)):engine.demandPath(s,integer('weeks',1,25),seed);
+      const config={order_delay:integer('od',1,12),ship_delay:integer('sd',1,12),initial_stock:integer('initial',0,1000),initial_demand:integer('initialDemand',0,1000),holding_cost:numeric('holding'),backlog_cost:numeric('penalty')};
+      const runs=Object.fromEntries(keys.map(p=>[p,engine.simulate(demand,p,config)]));
+      experiment={s,seed,demand,config,runs,policy:$('policy').value};dirty=false;
+      $('week').max=demand.length;$('week').value=1;$('error').hidden=true;$('status').textContent='已完成 · '+demand.length+' 周 × 4 策略';
+      $('export').disabled=false;$('exportConfig').disabled=false;render();
+    }catch(e){$('error').textContent=e.message;$('error').hidden=false;}
+  }
+  function nodeRows(trace,w){return trace.slice((w-1)*4,w*4);}
+  function chart(container,legend,series,w,yLabel){
+    const W=660,H=270,L=62,R=14,T=16,B=36,N=experiment.demand.length,pw=W-L-R,ph=H-T-B;
+    const vals=series.flatMap(s=>s.values),lo=Math.min(0,...vals),hi=Math.max(1,...vals),span=hi-lo;
+    const x=i=>L+(N===1?pw/2:i/(N-1)*pw),y=v=>T+(hi-v)/span*ph;
+    let svg='<svg class="plot" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+yLabel+'">';
+    for(let i=0;i<=4;i++){const v=lo+i*span/4,yy=y(v);svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#dce4e8"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#536975">'+fmt(v,1)+'</text>';}
+    const ticks=[...new Set([0,Math.floor((N-1)/4),Math.floor((N-1)/2),Math.floor(3*(N-1)/4),N-1])];
+    for(const i of ticks)svg+='<text x="'+x(i)+'" y="'+(H-13)+'" text-anchor="middle" font-size="11" fill="#536975">'+(i+1)+'</text>';
+    svg+='<line x1="'+x(w-1)+'" x2="'+x(w-1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#536975" stroke-dasharray="4 4"/>';
+    for(const s of series){
+      const pts=s.values.map((v,i)=>x(i)+','+y(v)).join(' ');
+      svg+='<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-width="2.4" stroke-linejoin="round" '+(s.dash?'stroke-dasharray="6 4"':'')+'/>';
+      svg+='<circle cx="'+x(w-1)+'" cy="'+y(s.values[w-1])+'" r="4" fill="'+s.color+'" stroke="white" stroke-width="1"><title>'+s.name+' 第 '+w+' 周：'+fmt(s.values[w-1])+'</title></circle>';
+    }
+    svg+='</svg>';
+    $(container).innerHTML=svg;
+    $(legend).innerHTML=series.map(s=>'<span><i class="dot" style="background:'+s.color+'"></i>'+s.name+'</span>').join('');
+  }
+  function render(){
+    if(!experiment)return;
+    const {runs,config,demand,policy}=experiment,w=Number($('week').value),r=runs[policy],rows=nodeRows(r.trace,w),snap=r.snapshots[w-1],m=engine.metrics(r.trace.slice(0,w*4));
+    $('weekLabel').textContent='第 '+w+' / '+demand.length+' 周';$('prev').disabled=w<=1;$('next').disabled=w>=demand.length;
+    $('activePolicy').textContent=label[policy]+' · 市场需求 '+demand[w-1]+' 件';$('cost').textContent=fmt(m.cost);$('fill').textContent=percent(m.fill_rate);$('bull').textContent=fmt(m.bullwhip,3);$('backlog').textContent=fmt(m.terminal_backlog,0);
+    $('orderDelay').textContent='延迟 '+config.order_delay+' 周';$('shipDelay').textContent='延迟 '+config.ship_delay+' 周';
+    $('nodes').innerHTML=[3,2,1,0].map(i=>{const a=rows[i];return '<article class="node" style="--node:'+colors[i]+'"><h3>'+name[a.role]+'</h3><dl>'+[['库存',a.stock],['欠交',a.backlog],['未到货',a.outstanding],['收到需求',a.demand],['发货',a.shipped],['新订货',a.order]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+fmt(v,0)+'</dd>').join('')+'</dl><p class="queue">到货队列：['+snap.goods[i].join(', ')+']</p><p class="queue">'+(i<3?'订单队列：['+snap.orders[i].join(', ')+']':'外部生产补货')+'</p></article>';}).join('');
+    const byRole=metric=>engine.roles.map((role,i)=>({name:name[role],color:colors[i],values:r.trace.filter(x=>x.role===role).map(x=>metric==='net'?x.stock-x.backlog:x[metric])}));
+    chart('ordersPlot','ordersLegend',[{name:'市场需求',color:'#52616a',values:demand,dash:true},...byRole('order')],w,'订单量，横轴为周');
+    chart('statePlot','stateLegend',byRole($('metric').value),w,'节点状态，横轴为周');
+    chart('costPlot','costLegend',keys.map((p,i)=>{let c=0;const values=demand.map((_,t)=>{c+=sum(nodeRows(runs[p].trace,t+1).map(x=>x.cost));return c;});return{name:label[p],color:colors[i],values};}),w,'累计成本，横轴为周');
+    $('comparison').innerHTML=keys.map(p=>{const a=engine.metrics(runs[p].trace);return '<tr class="'+(p===policy?'selected':'')+'"><td>'+label[p]+'</td><td>'+fmt(a.cost)+'</td><td>'+percent(a.fill_rate)+'</td><td>'+fmt(a.bullwhip,3)+'</td><td>'+fmt(a.terminal_backlog,0)+'</td></tr>';}).join('');
+    $('traceTable').innerHTML=rows.slice().reverse().map(a=>'<tr><td>'+name[a.role]+'</td>'+['demand','received','shipped','immediate_fill','order','stock','backlog','outstanding','cost'].map(k=>'<td>'+fmt(a[k])+'</td>').join('')+'</tr>').join('');
+  }
+  function move(n){if(!experiment)return;$('week').value=Math.min(experiment.demand.length,Math.max(1,Number($('week').value)+n));render();}
+  function download(filename,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  $('run').addEventListener('click',run);
+  $('scenario').addEventListener('change',scenarioChange);
+  for(const id of ['scenario','weeks','seed','od','sd','initial','initialDemand','holding','penalty','custom'])$(id).addEventListener('input',()=>{stop();dirty=true;$('status').textContent='配置已修改，请重新运行';});
+  $('policy').addEventListener('change',()=>{if(experiment){experiment.policy=$('policy').value;render();}});
+  $('metric').addEventListener('change',render);
+  $('week').addEventListener('input',()=>{stop();render();});$('prev').addEventListener('click',()=>{stop();move(-1);});$('next').addEventListener('click',()=>{stop();move(1);});
+  $('play').addEventListener('click',()=>{if(timer!==null){stop();return;}if(!experiment)return;if(Number($('week').value)>=experiment.demand.length){$('week').value=1;render();}$('play').textContent='暂停';$('play').setAttribute('aria-pressed','true');timer=setInterval(()=>{move(1);if(Number($('week').value)>=experiment.demand.length)stop();},650);});
+  $('reset').addEventListener('click',()=>{for(const [id,v] of Object.entries({scenario:'step',policy:'reactive',weeks:25,seed:42,od:1,sd:2,initial:12,initialDemand:4,holding:.5,penalty:1,metric:'stock',custom:'4,4,4,4,8,8,8,8,8,8'}))$(id).value=v;scenarioChange();run();});
+  $('export').addEventListener('click',()=>{if(!experiment)return;const rows=keys.flatMap(p=>experiment.runs[p].trace.map(r=>({policy:p,...r}))),ks=Object.keys(rows[0]);download('beer-game-trace.csv',[ks.join(','),...rows.map(r=>ks.map(k=>r[k]).join(','))].join('\n')+'\n','text/csv;charset=utf-8');});
+  $('exportConfig').addEventListener('click',()=>{if(!experiment)return;const {s,seed,demand,config,policy}=experiment;download('beer-game-config.json',JSON.stringify({scenario:s,seed:s==='random'?seed:null,demand,config,policy},null,2)+'\n','application/json');});
+  scenarioChange();run();
+})(engine);
+</script></body></html>

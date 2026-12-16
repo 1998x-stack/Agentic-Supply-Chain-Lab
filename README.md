@@ -2,6 +2,14 @@
 
 A research platform for reproducible supply-chain simulation, multi-agent decision-making and agent reliability. Phase 1 establishes a deterministic world model and classical policy baselines before introducing LLM agents.
 
+## Interactive dashboard (V0.2)
+
+Open [docs/index.html](docs/index.html) locally after cloning or downloading the file. The self-contained HTML runs the same Beer Game mechanics in the browser, with playback, configurable delays/costs, four-policy comparisons, and CSV/JSON export. [Dashboard specification and parity test](research/dashboard-v02.md).
+
+```sh
+node tests/dashboard-parity.mjs
+```
+
 ## Quick start
 
 Python 3.10+; no third-party packages or API keys.
