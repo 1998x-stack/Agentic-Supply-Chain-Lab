@@ -2,7 +2,7 @@
 
 面向复杂供应链网络的多智能体决策智能与数字孪生研究平台。以可复现的世界模型、传统策略、运筹优化与随机压力测试为基础，研究 LLM 决策、协作与可靠性，避免将演示效果误认为系统增益。
 
-**Stage 01 archived:** [stage-01](https://github.com/1998x-stack/Agentic-Supply-Chain-Lab/tree/stage-01) at `2c755d7ce01596b826ce1f30957422974b4419ee`. The new main tree replaces the flat research prototype with an installable package, API, frontend, scripts and a structured research library. The original Git history is retained. Stage 02 foundation only: the model-provider harness, negotiated multi-agent control and live model evaluation are not implemented yet.
+**Stage 01 archived:** [stage-01](https://github.com/1998x-stack/Agentic-Supply-Chain-Lab/tree/stage-01) at `2c755d7ce01596b826ce1f30957422974b4419ee`. The new main tree replaces the flat research prototype with an installable package, API, frontend, scripts and a structured research library. The original Git history is retained. Stage 02 A1: offline Agent Harness, role-local contexts, allowlisted tools, decision budgets, fallback and physical replay are implemented. Live provider integration and negotiated coordination remain future work.
 
 ## Start
 
@@ -25,6 +25,16 @@ python scripts/run_config.py configs/benchmark.json --output results/v1
 python scripts/build_pages.py
 ```
 
+## Stage 02 — Agent framework
+
+[Architecture](research/architecture/agents.md) · [A1 offline results](research/reports/agent-a1.md) · [Agent portal](docs/agents.html)
+
+```sh
+PYTHONPATH=src python -m asc_lab.benchmarks.agents --output results/agents
+```
+
+60 offline episodes, 3,360 decisions, 60/60 exact baseline parity and replay. Deterministic test doubles only; no claim of LLM performance.
+
 ## Code categories
 
 | Category | Path |
@@ -34,7 +44,7 @@ python scripts/build_pages.py
 | Mathematical planning | src/asc_lab/planning/ |
 | Experiment runners and controller | src/asc_lab/benchmarks/ |
 | Metrics interface | src/asc_lab/evaluation/ |
-| Validated Agent action contract | src/asc_lab/agents/ |
+| Agent harness, adapters, tools and replay | src/asc_lab/agents/ |
 | HTTP service | src/asc_lab/api/ |
 | Frontend source / static publish output | frontend/ · docs/ |
 | Scripts, configuration and tests | scripts/ · configs/ · tests/ |

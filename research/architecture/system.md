@@ -25,7 +25,7 @@ The environment is authoritative. The current controller is trusted in-process P
 | Planning | optimization; scenario search in stress and unified | exact stochastic planning, reusable candidate search |
 | Benchmarks | inventory, optimization, stress, unified | declarative registry, replay and batch scheduling |
 | Evaluation | metrics facade | independent metrics, bootstrap, invariants, behavioral eval |
-| Agents | protocol | model adapters, tools, budget, trace, coordination |
+| Agents | protocol, adapters, harness, tools, runtime | live provider transport, scoped tools, coordination |
 | API | server | versioned job API, auth if remotely deployed |
 | Frontend | native HTML/CSS/JS | unified trace viewer, agent conversation replay |
 | Data | data/README.md | authorized datasets, schemas, immutable manifests |
@@ -38,3 +38,5 @@ This migration deliberately preserves numerical implementations and uses absolut
 
 ## Data flow
 Scenario seed -> realized path -> observation -> controller -> validated order -> environment transition -> node-week trace -> metrics -> report. Never reveal the future realized path to a deployable controller. The HTTP endpoint returns the full path only after executing the episode.
+
+Stage 02 extension: [Agent framework architecture](agents.md). The local harness uses the same environment callbacks and does not change physical dynamics.

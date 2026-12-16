@@ -15,4 +15,4 @@
 | D1 | Network extension | arbitrary topology, multi-SKU, capacity, stochastic planning |
 | D2 | Real-world validation | authorized data, calibration, prospective evaluation |
 
-F0/F1 initial migration implemented; F2 code and HTTP/smoke checks implemented, browser/remote CI/Pages validation pending. A1 currently has only action contract scaffolding, not a live model harness. Each subsequent milestone must add tests, docs, reproducible result artifacts and a review of actual capability boundaries; do not create empty modules and call them completed.
+F0/F1 initial migration implemented; F2 code and HTTP/smoke checks implemented, browser/remote CI/Pages validation pending. A1 offline harness and fault-injection acceptance are implemented; [architecture and limits](../architecture/agents.md), [results](../reports/agent-a1.md). A2 live model integration is next. Each subsequent milestone must add tests, docs, reproducible result artifacts and a review of actual capability boundaries; do not create empty modules and call them completed.

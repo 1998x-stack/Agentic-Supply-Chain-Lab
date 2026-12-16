@@ -6,6 +6,7 @@
 - benchmark.html — historical V1.0 result comparison and factorial ablations
 - lab.html — live Python simulation, metrics, weekly state table, charts, JSON export
 - research.html — classified document catalog
+- agents.html — Stage 02 architecture and offline acceptance results
 
 Edit frontend/, not docs/. Build using python scripts/build_pages.py; verify with --check. The static site works under a repository subpath because page navigation and assets use relative URLs. The API uses same-origin /api/v1/... and intentionally shows an unavailable state on static hosts.
 
