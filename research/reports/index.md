@@ -11,3 +11,5 @@
 | 02 A1 | [Offline Agent Harness](agent-a1.md) | 60 episodes, 60 replays |
 
 The static result viewer displays historical Stage 01 measurements. Re-run the benchmark to generate fresh full-precision reports. Results are ignored in Git; store released manifests and selected anonymized aggregates here, with clear provenance.
+
+- Stage 02 A2: [Direct decision infrastructure acceptance](agent-a2.md) (no live model results).

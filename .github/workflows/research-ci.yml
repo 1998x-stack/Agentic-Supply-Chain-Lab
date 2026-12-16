@@ -18,3 +18,5 @@ jobs:
       - run: node --check frontend/assets/lab.js && node --check frontend/assets/research.js
       - run: python -m asc_lab.benchmarks.agents --seeds 1 --output results/agents-ci
       - run: python -c "import json; r=json.load(open('results/agents-ci/report.json')); assert (r['episodes'],r['replay_passed'],r['baseline_parity'])==(20,20,20)"
+      - run: python -m asc_lab.benchmarks.direct --seeds 1 --include-global --output results/direct-ci
+      - run: python -c "import json; r=json.load(open('results/direct-ci/report.json')); assert (r['completed_cases'],r['episodes'],r['local_decisions'])==(4,25,1120) and r['provider_usage'] is None"

@@ -15,3 +15,5 @@ Option A: Settings -> Pages -> Deploy from a branch -> main -> /docs. Option B: 
 
 ## Local runtime
 Run sh scripts/serve.sh (default loopback port 8000). The live lab needs this process. GitHub Pages is a static host; do not deploy Python credentials or expose the research server publicly.
+
+- direct.html — A2 experiment groups, planned call calculator, CLI instructions (no live model calls).

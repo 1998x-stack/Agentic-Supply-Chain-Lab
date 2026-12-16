@@ -24,3 +24,7 @@ A2: live provider adapter with explicit opt-in, transport deadline, token and mo
 `PYTHONPATH=src python -m asc_lab.benchmarks.agents --output results/agents`
 
 This writes report.json and decisions.jsonl, including full physical traces and decision events. It is an offline integration test, not an LLM quality benchmark. See [A1 results](../reports/agent-a1.md).
+
+## A2 extension
+
+`agents/provider.py` implements explicit opt-in provider transport and a run-wide ledger; `agents/prompts.py` defines the frozen direct-only prompt. `benchmarks/direct.py` uses A1 runtime for local comparisons and labels global references separately. See [direct-decision protocol](../protocols/direct-decision.md). A1 call/byte limits remain intact; live scientific evaluation has not been completed.

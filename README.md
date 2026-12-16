@@ -2,7 +2,7 @@
 
 面向复杂供应链网络的多智能体决策智能与数字孪生研究平台。以可复现的世界模型、传统策略、运筹优化与随机压力测试为基础，研究 LLM 决策、协作与可靠性，避免将演示效果误认为系统增益。
 
-**Stage 01 archived:** [stage-01](https://github.com/1998x-stack/Agentic-Supply-Chain-Lab/tree/stage-01) at `2c755d7ce01596b826ce1f30957422974b4419ee`. The new main tree replaces the flat research prototype with an installable package, API, frontend, scripts and a structured research library. The original Git history is retained. Stage 02 A1: offline Agent Harness, role-local contexts, allowlisted tools, decision budgets, fallback and physical replay are implemented. Live provider integration and negotiated coordination remain future work.
+**Stage 01 archived:** [stage-01](https://github.com/1998x-stack/Agentic-Supply-Chain-Lab/tree/stage-01) at `2c755d7ce01596b826ce1f30957422974b4419ee`. The new main tree replaces the flat research prototype with an installable package, API, frontend, scripts and a structured research library. The original Git history is retained. Stage 02 A1: offline Agent Harness, role-local contexts, allowlisted tools, decision budgets, fallback and physical replay are implemented. A2 adds explicit opt-in provider transport and paired direct-decision experiments. Live model evaluation and negotiated coordination remain future work.
 
 ## Start
 
@@ -35,6 +35,16 @@ PYTHONPATH=src python -m asc_lab.benchmarks.agents --output results/agents
 
 60 offline episodes, 3,360 decisions, 60/60 exact baseline parity and replay. Deterministic test doubles only; no claim of LLM performance.
 
+## A2 — Direct decision benchmark
+
+[Experiment protocol and provider setup](research/protocols/direct-decision.md) · [Acceptance](research/reports/agent-a2.md) · [Dashboard](docs/direct.html)
+
+```sh
+python -m asc_lab.benchmarks.direct --output results/direct-offline
+```
+
+Default is offline. Live execution requires --live, a provider configuration and ASC_MODEL_API_KEY. No live model result is claimed. See protocol for budget semantics and run coverage.
+
 ## Code categories
 
 | Category | Path |
@@ -63,4 +73,4 @@ PYTHONPATH=src python -m asc_lab.benchmarks.agents --output results/agents
 
 The static website includes a browser-based Beer Game, historical V1.0 results, research document catalog, and a live experiment frontend that requires the local API. Set Pages to main /docs, or use the optional manual Actions workflow if Pages is configured for Actions. The static site cannot execute Python. The site URL is not considered live until verified.
 
-No real supply-chain data, live model integration, or production decisions are claimed.
+No real supply-chain data, completed live model evaluation, or production decisions are claimed.
