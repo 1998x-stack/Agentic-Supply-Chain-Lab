@@ -2,6 +2,18 @@
 
 A research platform for reproducible supply-chain simulation, multi-agent decision-making and agent reliability. Phase 1 establishes a deterministic world model and classical policy baselines before introducing LLM agents.
 
+## Optimization baseline (V0.4)
+
+LP relaxation, replay-verified perfect-information MILP, causal local and centralized rolling-horizon MILP controllers. Compare 6- and 12-week horizons with classical and V0.3 policies. [Mathematical specification](research/optimization-v04.md) · [Actual benchmark](research/optimization-v04-results.md).
+
+```sh
+python -m pip install -r requirements-optimization.txt
+python -m unittest -v
+python optimization_experiments.py --output results/optimization
+```
+
+The optimization extension requires Python 3.11+ and SciPy; V0.1–V0.3 simulation itself remains standard-library-only.
+
 ## Adaptive inventory research (V0.3)
 
 V0.3 introduces causal moving-average and exponential-smoothing forecasts, dynamic inventory targets, residual-based safety stock and damped feedback. The paired benchmark separates development and holdout seeds, with 54 parameter combinations. See [design and findings](research/inventory-v03.md) and [full results](research/inventory-v03-results.md).
@@ -21,7 +33,7 @@ node tests/dashboard-parity.mjs
 
 ## Quick start
 
-Python 3.10+; no third-party packages or API keys.
+Python 3.10+ for the original simulator; no API keys. Install the optimization requirements above before running the full test suite; without SciPy, run `python -m unittest test_beer_game test_inventory -v`.
 
 ```sh
 python -m unittest -v
@@ -43,7 +55,7 @@ Four echelons, one product, discrete weekly periods, explicit order and transpor
 ## Roadmap
 
 1. World model and baseline experiment (this initial version).
-2. Adaptive forecasting policies and sensitivity analysis (V0.3); rolling-horizon optimization and stress scenarios next.
+2. Adaptive forecasting policies and sensitivity analysis (V0.3); rolling-horizon optimization (V0.4); stress scenarios next.
 3. LLM agent adapters, controlled information sharing, tool access and coordination.
 4. System reliability, tail risk, trace replay and broader supply-chain networks.
 
