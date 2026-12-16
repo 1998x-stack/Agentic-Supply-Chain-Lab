@@ -2,6 +2,15 @@
 
 A research platform for reproducible supply-chain simulation, multi-agent decision-making and agent reliability. Phase 1 establishes a deterministic world model and classical policy baselines before introducing LLM agents.
 
+## Supply chain stress testing (V0.5)
+
+Dated shipment queues, random delays, factory outages, production/dispatch/storage constraints, empirical CVaR and service-filtered scenario policy search. [Design](research/stress-v05.md) · [Actual benchmark](research/stress-v05-results.md).
+
+```sh
+python -m unittest test_stress -v
+python stress_experiments.py --output results/stress
+```
+
 ## Optimization baseline (V0.4)
 
 LP relaxation, replay-verified perfect-information MILP, causal local and centralized rolling-horizon MILP controllers. Compare 6- and 12-week horizons with classical and V0.3 policies. [Mathematical specification](research/optimization-v04.md) · [Actual benchmark](research/optimization-v04-results.md).
@@ -33,7 +42,7 @@ node tests/dashboard-parity.mjs
 
 ## Quick start
 
-Python 3.10+ for the original simulator; no API keys. Install the optimization requirements above before running the full test suite; without SciPy, run `python -m unittest test_beer_game test_inventory -v`.
+Python 3.10+ for the original simulator; no API keys. Install the optimization requirements above before running the full test suite; without SciPy, run `python -m unittest test_beer_game test_inventory test_stress -v`.
 
 ```sh
 python -m unittest -v
@@ -55,7 +64,7 @@ Four echelons, one product, discrete weekly periods, explicit order and transpor
 ## Roadmap
 
 1. World model and baseline experiment (this initial version).
-2. Adaptive forecasting policies and sensitivity analysis (V0.3); rolling-horizon optimization (V0.4); stress scenarios next.
+2. Adaptive forecasting policies and sensitivity analysis (V0.3); rolling-horizon optimization (V0.4); stress scenarios and risk-aware policy search (V0.5).
 3. LLM agent adapters, controlled information sharing, tool access and coordination.
 4. System reliability, tail risk, trace replay and broader supply-chain networks.
 
