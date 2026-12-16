@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "agentic-supply-chain-lab"
+version = "1.0.1"
+description = "Reproducible supply-chain decision research infrastructure"
+requires-python = ">=3.11"
+[project.optional-dependencies]
+optimization = ["scipy==1.17.0"]
+[project.scripts]
+asc-lab-server = "asc_lab.api.server:main"
+[tool.setuptools.packages.find]
+where = ["src"]
