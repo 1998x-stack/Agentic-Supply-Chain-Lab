@@ -1,3 +1,33 @@
 # Agentic Supply Chain Lab
 
-Research platform for reproducible supply-chain simulation, decision policies and multi-agent reliability. Phase 1: Beer Game world model and classical baselines.
+A research platform for reproducible supply-chain simulation, multi-agent decision-making and agent reliability. Phase 1 establishes a deterministic world model and classical policy baselines before introducing LLM agents.
+
+## Quick start
+
+Python 3.10+; no third-party packages or API keys.
+
+```sh
+python -m unittest -v
+python beer_game.py --weeks 25 --repeats 30 --seed 42 --output results
+```
+
+The command writes episode-level metrics, full weekly/node traces and a Markdown baseline report. The checked-in [baseline report](research/phase1-baseline.md) records the default experiment. See [world model specification](research/world-model.md) for semantics and limitations.
+
+## Research questions
+
+- How do local replenishment decisions amplify order variability?
+- When do information sharing, tools and coordination improve system outcomes relative to simple policies?
+- How can we evaluate an AI decision policy without allowing it to modify the environment or violate constraints?
+
+## Phase 1 scope
+
+Four echelons, one product, discrete weekly periods, explicit order and transport delays, FIFO backlog service, unlimited external factory replenishment, four non-LLM policies, and three synthetic demand scenarios. All agents receive immutable local observations. Different policies can be passed to BeerGame.step.
+
+## Roadmap
+
+1. World model and baseline experiment (this initial version).
+2. Adaptive forecasting policies, rolling-horizon optimization, richer demand and stress scenarios.
+3. LLM agent adapters, controlled information sharing, tool access and coordination.
+4. System reliability, tail risk, trace replay and broader supply-chain networks.
+
+Not a production ERP or a reproduction of any published numerical experiment.
